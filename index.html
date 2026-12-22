@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ContextSwitcher — pick up your work where you left it</title>
+<meta name="description" content="Three open-source tools for people with many projects: koppter plans the task, ContextSwitcher opens everything that belongs to it, AnchorHub links the pages to your notes.">
+<link rel="canonical" href="https://contextswitcher.github.io/">
+<link rel="icon" href="https://contextswitcher.github.io/contextswitcher/logo.svg">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f8f9fb; --fg: #1b1e24; --muted: #59606c; --card: #fff; --line: #dfe3ea; --accent: #0068a5;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #15171b; --fg: #eaecf0; --muted: #a2a9b5; --card: #1f2228; --line: #32363f; --accent: #6bbcf0; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.55; }
+  a { color: var(--accent); }
+  img { max-width: 100%; height: auto; }
+  main, header > div, footer { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
+  header { border-bottom: 1px solid var(--line); padding: 3.5rem 0 2.5rem; }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin: 0 0 .75rem; letter-spacing: -.02em; }
+  header p { font-size: 1.15rem; color: var(--muted); max-width: 44rem; margin: 0 0 1rem; }
+  header p:last-child { margin: 0; }
+  code { font-family: ui-monospace, "Cascadia Code", Menlo, monospace; font-size: .9em; overflow-wrap: anywhere; }
+  h2 { font-size: 1.5rem; margin: 3rem 0 .25rem; }
+  h2 + p { color: var(--muted); margin: 0 0 1.25rem; max-width: 44rem; }
+  .step { display: grid; grid-template-columns: 2fr 3fr; gap: 1rem 2.5rem; align-items: center; margin: 2.5rem 0; }
+  .step h3 { font-size: 1.3rem; line-height: 1.3; margin: 0 0 .5rem; }
+  .step p { margin: 0 0 .75rem; }
+  .shot img { display: block; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 2px 12px rgb(0 0 0 / .12); }
+  .anchors { list-style: none; margin: 0; padding: .5rem 1.25rem; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+  .anchors li { display: flex; gap: 1rem; align-items: center; padding: .6rem 0; }
+  .anchors li + li { border-top: 1px solid var(--line); }
+  .grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem; display: flex; flex-direction: column; }
+  .card h3 { margin: .75rem 0 .25rem; font-size: 1.1rem; }
+  .card p { margin: 0 0 .75rem; color: var(--muted); font-size: .95rem; }
+  .card .runs { flex: 1; }
+  .card .links { font-size: .9rem; display: flex; gap: .25rem 1rem; flex-wrap: wrap; }
+  ul.plain { padding-left: 1.1rem; }
+  ul.plain li { margin: .3rem 0; }
+  footer { color: var(--muted); font-size: .9rem; padding-top: 3rem; padding-bottom: 2rem; }
+  @media (max-width: 48rem) { .step { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Pick up your work where you left it</h1>
+    <p>Every project has its own terminal, editor, browser tabs and notes.
+      They are together only as long as they are on your screen: switch to another project, and you rebuild them by hand.</p>
+    <p>Three open-source tools spare you that.
+      <a href="#koppter">koppter</a> says what to do next, <a href="#contextswitcher">ContextSwitcher</a> opens everything that belongs to it, and <a href="#anchorhub">AnchorHub</a> finds the notes you already have.</p>
+  </div>
+</header>
+<main>
+  <h2 id="story">One morning with the three tools</h2>
+  <p>It is Friday morning, and the slides for the team meeting are still to be prepared.</p>
+
+  <section class="step">
+    <div>
+      <h3>08:30 — the task has its time</h3>
+      <p>You did not have to pick it. koppter fitted your tasks into the free times of your week, and yesterday's agenda already showed the slides for now.</p>
+      <p>The task carries a label, <code>cs: work/team-meeting</code>. You click it.</p>
+    </div>
+    <a class="shot" href="https://contextswitcher.github.io/koppter/screenshots/agenda.png"><img src="https://contextswitcher.github.io/koppter/screenshots/agenda.png" width="1100" height="860" alt="Agenda of koppter: tasks with their times today and tomorrow, the last one being “Prepare the slides for the team meeting” on Friday at 08:30"></a>
+  </section>
+
+  <section class="step">
+    <div>
+      <h3>08:31 — everything is open</h3>
+      <p>ContextSwitcher brings the directories, browser tabs and notes of that task to the front. For a programming task, it brings the terminal and the IDE as well.</p>
+      <p>Meanwhile, your Claude Code sessions work on other tasks. The task list shows which one is working, which is done and which asks you something.</p>
+    </div>
+    <a class="shot" href="https://contextswitcher.github.io/contextswitcher/screenshot-main-window.png"><img src="https://contextswitcher.github.io/contextswitcher/screenshot-main-window.png" width="1400" height="900" loading="lazy" alt="Main window of ContextSwitcher: the task list on the left, the terminal in the middle, notes and message queue on the right"></a>
+  </section>
+
+  <section class="step">
+    <div>
+      <h3>09:10 — you have seen this page before</h3>
+      <p>You look something up, and the anchor in the browser's toolbar turns green: the page is already in your notes. Click the anchor, then the note, and OneNote shows it.</p>
+      <p>If the page belongs to another task, the same popup switches to that task.</p>
+    </div>
+    <ul class="anchors" aria-label="What the anchor of AnchorHub tells about a page">
+      <li><img src="img/anchor-green.png" width="48" height="48" alt=""> This page is in your notes or tasks</li>
+      <li><img src="img/anchor-related.png" width="48" height="48" alt=""> A related page is, such as one of the same site</li>
+      <li><img src="img/anchor-notfound.png" width="48" height="48" alt=""> Nothing about this page yet</li>
+    </ul>
+  </section>
+
+  <section class="step">
+    <div>
+      <h3>09:20 — someone needs you</h3>
+      <p>A session has a question about a bug fix. You switch to that task, answer, and switch back.</p>
+      <p>The slides are as you left them, and the plan still knows what comes after.</p>
+    </div>
+    <a class="shot" href="https://contextswitcher.github.io/koppter/screenshots/week.png"><img src="https://contextswitcher.github.io/koppter/screenshots/week.png" width="1100" height="860" loading="lazy" alt="Week view of koppter: the planned tasks as blocks on Thursday and Friday"></a>
+  </section>
+
+  <h2 id="tools">The tools</h2>
+  <p>Each works on its own. Together, they link to each other. Your tasks stay in text files that you can read and edit yourself.</p>
+  <div class="grid">
+    <div class="card" id="koppter">
+      <img src="https://contextswitcher.github.io/koppter/logo.svg" width="48" height="48" alt="">
+      <h3>koppter</h3>
+      <p>Plans the tasks of your <code>todo.txt</code> into your week, around your appointments. No account needed.</p>
+      <p class="runs">Android, Windows, Linux, macOS</p>
+      <div class="links"><a href="https://contextswitcher.github.io/koppter/installing/">Install</a><a href="https://contextswitcher.github.io/koppter/">Documentation</a><a href="https://github.com/contextswitcher/koppter">Repository</a></div>
+    </div>
+    <div class="card" id="contextswitcher">
+      <img src="https://contextswitcher.github.io/contextswitcher/logo.svg" width="48" height="48" alt="">
+      <h3>ContextSwitcher</h3>
+      <p>Switches terminal, IDE, browser tabs, notes, chat and directories in one go, and shows the state of your Claude Code sessions.</p>
+      <p class="runs">Windows, Linux; <a href="https://contextswitcher.github.io/contextswitcher/android/">companion app</a> for Android</p>
+      <div class="links"><a href="https://contextswitcher.github.io/contextswitcher/installing/">Install</a><a href="https://contextswitcher.github.io/contextswitcher/first-steps/">First steps</a><a href="https://contextswitcher.github.io/contextswitcher/">Documentation</a><a href="https://github.com/contextswitcher/contextswitcher">Repository</a></div>
+    </div>
+    <div class="card" id="anchorhub">
+      <img src="img/anchorhub.png" width="48" height="48" alt="">
+      <h3>AnchorHub</h3>
+      <p>Links browser pages with OneNote, ContextSwitcher and koppter, in both directions.</p>
+      <p class="runs">Firefox and Chromium browsers on Windows</p>
+      <div class="links"><a href="https://github.com/contextswitcher/anchorhub#quick-start">Install</a><a href="https://github.com/contextswitcher/anchorhub">Repository</a></div>
+    </div>
+  </div>
+
+  <h2 id="more">More</h2>
+  <ul class="plain">
+    <li>Why this exists: <a href="https://contextswitcher.github.io/contextswitcher/background/">background and vision</a></li>
+    <li>How it compares: <a href="https://contextswitcher.github.io/contextswitcher/related-work/">workspace managers</a>, <a href="https://contextswitcher.github.io/contextswitcher/related-work-agentic/">agent orchestrators</a>, <a href="https://contextswitcher.github.io/koppter/related-work/">task planners</a></li>
+    <li>All repositories: <a href="https://github.com/contextswitcher">github.com/contextswitcher</a></li>
+  </ul>
+</main>
+<footer>Contributions welcome — open an issue or pull request in the respective repository.</footer>
+</body>
+</html>
